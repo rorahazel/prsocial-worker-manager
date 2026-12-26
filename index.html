@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="PR.SOCIAL Worker Manager - pemantauan layanan, akun, dan penghasilan.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>PR.SOCIAL Worker Manager</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">PR</span><div><strong>PR<span class="dot">.</span>SOCIAL</strong><small>WORKER MANAGER</small></div></div>
+    <span id="connection" class="status status-muted">Belum terhubung</span>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow">ANDROID PWA</p><h1>Pemantauan Worker</h1><p class="muted">Pantau layanan dan akun PR.SOCIAL dari satu tempat.</p></div>
+      <button id="refresh" class="button button-primary">↻ Perbarui</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Layanan tersedia</span><strong id="serviceCount">—</strong><small>Jenis layanan aktif</small></article>
+      <article class="stat"><span>Total order terbuka</span><strong id="availableCount">—</strong><small>Gabungan layanan</small></article>
+      <article class="stat"><span>Akun aktif</span><strong id="accountCount">—</strong><small>Akun tertaut</small></article>
+      <article class="stat"><span>Tugas selesai</span><strong id="completedCount">—</strong><small>Menurut statistik akun</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">LIVE SNAPSHOT</p><h2>Layanan PR.SOCIAL</h2></div><span id="updated" class="muted tiny">Belum diperbarui</span></div>
+      <div id="services" class="service-list"><div class="empty">Hubungkan backend untuk memuat data layanan.</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">ACCOUNT FLEET</p><h2>Akun tertaut</h2></div><span id="accountTotal" class="muted tiny">—</span></div>
+      <div id="accounts" class="account-list"><div class="empty">Data akun akan muncul setelah API terhubung.</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><p class="eyebrow">PENDAPATAN</p><h2>Rekap penghasilan</h2></div><span class="pill">USD</span></div>
+      <div class="income-card">
+        <div><span class="muted">Catatan penghasilan yang Anda masukkan</span><strong id="incomeTotal">$0.00</strong></div>
+        <p class="muted tiny">Dokumentasi API v1 yang diperiksa tidak menyediakan endpoint untuk membaca saldo atau riwayat transaksi. Angka ini adalah catatan manual, bukan saldo PR.SOCIAL.</p>
+        <form id="incomeForm" class="income-form">
+          <label for="incomeAmount">Tambah nominal yang sudah dibayar (USD)</label>
+          <div class="form-row"><input id="incomeAmount" type="number" min="0.01" step="0.01" placeholder="Contoh: 1.25" required><button class="button button-primary" type="submit">Tambah catatan</button></div>
+        </form>
+        <div id="incomeHistory" class="history"></div>
+      </div>
+    </section>
+
+    <section class="panel notice">
+      <strong>Mode pemantauan saja</strong>
+      <p>Versi ini hanya membaca status layanan dan akun. Tidak mengambil assignment, membuka Instagram, melakukan follow/like, atau mengirim laporan tugas.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><a class="active" href="#top">▦<span>Beranda</span></a><a href="#services">◈<span>Layanan</span></a><a href="#accounts">♙<span>Akun</span></a><a href="#incomeForm">＄<span>Penghasilan</span></a></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
